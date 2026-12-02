@@ -17,6 +17,14 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      - name: Download tModLoader Reference Release
+        shell: pwsh
+        run: |
+          $url = "https://github.com"
+          Invoke-WebRequest -Uri $url -OutFile "$env:TEMP\tModLoader.zip"
+          Expand-Archive -Path "$env:TEMP\tModLoader.zip" -DestinationPath "D:\tml-ref" -Force
+          echo "TML_REFERENCE_ROOT=D:\tml-ref" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8
+
       - name: Accept Android SDK Licenses
         shell: pwsh
         run: $yes = 1..50 | ForEach-Object { "y" }; $yes | & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" --licenses
