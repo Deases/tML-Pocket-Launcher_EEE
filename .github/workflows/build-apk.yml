@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,15 +18,12 @@ jobs:
           distribution: 'temurin'
 
       - name: Accept Android SDK Licenses
-        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
-      - name: Grant execute permission for gradlew
-        working-directory: android
-        run: chmod +x gradlew
+        shell: pwsh
+        run: $yes = 1..50 | ForEach-Object { "y" }; $yes | & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" --licenses
 
       - name: Build Debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: .\gradlew.bat assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
